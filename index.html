@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://files.catbox.moe/66ssp2.png" />
+  <link rel="apple-touch-icon" href="https://files.catbox.moe/66ssp2.png" />
+
+  <!-- Meta Tag Preview WhatsApp & Sosial Media -->
+  <meta property="og:title" content="The Wedding of Erza & Karina" />
+  <meta property="og:description" content="Ahad, 20 Desember 2026" />
+  <meta property="og:image" content="https://files.catbox.moe/tr22rv.jpg" />
+  <meta property="og:image:secure_url" content="https://files.catbox.moe/tr22rv.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="680" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://files.catbox.moe/tr22rv.jpg" />
+
+  <title>The Wedding of Erza & Karina</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Dancing Script, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- jsPDF untuk Unduh Kartu Undangan PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* ==================================================
+       1. ROOT PALETTE & VARIABLES (LUXURY CREAM & GOLD)
+    ================================================== */
+    :root {
+      --bg-outer: #dfd6cb;
+      --paper-bg: #f4ece3;
+      --paper-light: #faf6f1;
+      --ink-primary: #4a3c31;
+      --ink-secondary: #7a6858;
+      --gold: #b08d57;
+      --gold-dark: #8c6d3f;
+      --gold-glow: rgba(176, 141, 87, 0.45);
+      --border-soft: rgba(176, 141, 87, 0.35);
+      --shadow-soft: 0 15px 40px rgba(74, 60, 49, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #ebe3d8 0%, var(--bg-outer) 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ==================================================
+       PRELOADER / LAYAR MUAT AWAL
+    ================================================== */
+    .preloader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--paper-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .preloader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-badge {
+      width: 96px;
+      height: 124px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #faf6f1, #e6d9ca);
+      box-shadow: 0 10px 30px rgba(74, 60, 49, 0.15);
+      animation: preloaderPulse 1.6s ease-in-out infinite;
+    }
+
+    .preloader-badge span {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 1px;
+    }
+
+    .preloader-text {
+      margin-top: 14px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    @keyframes preloaderPulse {
+      0%, 100% { transform: scale(0.96); box-shadow: 0 8px 20px rgba(176, 141, 87, 0.15); }
+      50% { transform: scale(1.04); box-shadow: 0 12px 30px rgba(176, 141, 87, 0.35); }
+    }
+
+    /* ==================================================
+       RESPONSIVE STAGE CONTAINER (MOBILE & DESKTOP)
+    ================================================== */
+    .invitation-stage {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      max-height: 920px;
+      background-color: var(--paper-bg);
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      perspective: 1800px;
+      transition: max-width 0.35s ease, max-height 0.35s ease, border-radius 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .invitation-stage {
+        max-width: 480px;
+        height: min(94dvh, 860px);
+        border-radius: 32px;
+        border: 1px solid rgba(176, 141, 87, 0.45);
+        box-shadow:
+          0 25px 70px rgba(45, 36, 29, 0.28),
+          0 0 0 8px rgba(250, 246, 241, 0.35);
+      }
+    }
+
+    @media (max-height: 680px) {
+      .invitation-stage {
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+      }
+    }
+
+    .invitation-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://files.catbox.moe/wseg2r.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.50;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==================================================
+       EFEK KELOPAK BUNGA / EMAS MELAYANG
+    ================================================== */
+    .petals-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      background: linear-gradient(135deg, rgba(255, 250, 242, 0.9), rgba(212, 180, 131, 0.65));
+      border-radius: 150% 0 150% 0;
+      box-shadow: 0 2px 6px rgba(176, 141, 87, 0.15);
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-10px) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(105dvh) rotate(360deg) translateX(35px);
+        opacity: 0;
+      }
+    }
+
+    /* ==================================================
+       3D DOUBLE-DOOR OVERLAY & SHIMMER SEGEL PINTU
+    ================================================== */
+    .doors-wrapper {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      pointer-events: auto;
+      transform-style: preserve-3d;
+      transition: visibility 0s linear 0s;
+    }
+
+    .doors-wrapper.is-open {
+      pointer-events: none;
+    }
+
+    .door-panel {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      background-image: url('https://files.catbox.moe/bnwc2p.jpg');
+      background-size: 200% 100%;
+      transition: transform 2.4s cubic-bezier(0.77, 0, 0.175, 1), box-shadow 2.4s ease;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .door-left {
+      background-position: left center;
+      transform-origin: left center;
+      border-right: 1px solid rgba(138, 108, 63, 0.3);
+      box-shadow: inset -15px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .door-right {
+      background-position: right center;
+      transform-origin: right center;
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: inset 15px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .doors-wrapper.is-open .door-left {
+      transform: rotateY(-108deg);
+      box-shadow: 20px 0 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .doors-wrapper.is-open .door-right {
+      transform: rotateY(108deg);
+      box-shadow: -20px 0 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .door-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 55;
+      width: 112px;
+      height: 146px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f7efe6, #dfd2c3);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 10px 25px rgba(74, 60, 49, 0.25),
+        inset 0 2px 6px rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .door-seal::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 80%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 250, 235, 0.85) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: sealShimmer 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes sealShimmer {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    .door-seal::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(176, 141, 87, 0.6);
+    }
+
+    .door-seal:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 12px 30px rgba(176, 141, 87, 0.45);
+    }
+
+    .doors-wrapper.is-open .door-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+      pointer-events: none;
+    }
+
+    .seal-monogram {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 1px;
+    }
+
+    .seal-hint {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold-dark);
+      margin-top: 6px;
+      font-weight: 600;
+      animation: pulseHint 2s infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    /* ==================================================
+       BINGKAI ARCH & INDIKATOR IKON HALAMAN
+    ================================================== */
+    .arch-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 190px 190px 24px 24px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .arch-frame::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1.5px solid rgba(176, 141, 87, 0.28);
+      border-radius: 185px 185px 20px 20px;
+    }
+
+    .page-indicator-bar {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(4px);
+      padding: 5px 11px;
+      border-radius: 50px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 3px 10px rgba(74, 60, 49, 0.06);
+    }
+
+    .page-dot-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .page-dot-icon.active {
+      background: var(--gold);
+      color: #fff;
+      transform: scale(1.12);
+      box-shadow: 0 2px 8px var(--gold-glow);
+    }
+
+    /* ==================================================
+       SISTEM HALAMAN (SLIDE PAGES)
+    ================================================== */
+    .pages-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      touch-action: pan-y;
+    }
+
+    .page-slide {
+      position: absolute;
+      inset: 0;
+      padding: 62px 28px 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.9s;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .page-slide::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 380px) {
+      .page-slide {
+        padding: 58px 20px 26px 20px;
+      }
+    }
+
+    .page-slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+    }
+
+    .page-slide.active .anim-item {
+      animation: fadeUpItem 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .page-slide.active .delay-1 { animation-delay: 0.25s; }
+    .page-slide.active .delay-2 { animation-delay: 0.45s; }
+    .page-slide.active .delay-3 { animation-delay: 0.65s; }
+    .page-slide.active .delay-4 { animation-delay: 0.85s; }
+    .page-slide.active .delay-5 { animation-delay: 1.05s; }
+
+    @keyframes fadeUpItem {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-body {
+      width: 100%;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==================================================
+       TIPOGRAFI & KOMPONEN KONTEN
+    ================================================== */
+    .dancing-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(44px, 12vw, 54px);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 12px 0;
+    }
+
+    .dancing-name span.amp {
+      display: inline;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(34px, 9.5vw, 42px);
+      color: var(--gold);
+      margin: 0 6px;
+    }
+
+    .dancing-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(32px, 8.5vw, 38px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .cinzel-label {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .salam-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .guest-card {
+      margin-top: 18px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-soft);
+      width: 100%;
+      max-width: 310px;
+      box-shadow: 0 6px 20px rgba(74, 60, 49, 0.05);
+    }
+
+    .guest-card .kepada {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .guest-card .guest-name-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .share-link-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-mini-pill {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-soft);
+      color: var(--gold-dark);
+      padding: 6px 13px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-mini-pill:hover, .btn-mini-pill:active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Foto Mempelai Besar Seukuran Kotak */
+    .couple-photo-frame {
+      width: 100%;
+      height: clamp(230px, 38dvh, 350px);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(176, 141, 87, 0.35);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 18px rgba(74, 60, 49, 0.08);
+      margin-bottom: 8px;
+    }
+
+    .couple-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .person-block {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(176, 141, 87, 0.3);
+      box-shadow: 0 4px 15px rgba(74, 60, 49, 0.04);
+    }
+
+    .person-block h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 2px;
+      line-height: 1.15;
+    }
+
+    .person-block p {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px 0;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      width: 45px;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    .doa-quote {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .family-closing {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 310px;
+    }
+
+    .family-closing .family-names {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .family-closing .family-happy {
+      display: block;
+      margin-top: 3px;
+      font-style: italic;
+      color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    /* Kartu Unduh PDF Kartu Undangan di Halaman Penutup */
+    .pdf-download-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px dashed var(--gold);
+      width: 100%;
+      max-width: 315px;
+      box-shadow: 0 4px 14px rgba(74, 60, 49, 0.05);
+    }
+
+    .pdf-download-desc {
+      font-size: 10.8px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      margin-bottom: 9px;
+    }
+
+    .event-photo-frame {
+      width: 100%;
+      max-width: 320px;
+      height: clamp(115px, 18dvh, 145px);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(176, 141, 87, 0.4);
+      margin: 12px 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .event-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .date-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 4px 0;
+    }
+
+    .location-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 4px 0 10px 0;
+      max-width: 300px;
+    }
+
+    .countdown-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0;
+      min-height: 54px;
+      align-items: center;
+    }
+
+    .cd-box {
+      width: 58px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border-soft);
+    }
+
+    .cd-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    .live-event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      box-shadow: 0 4px 15px var(--gold-glow);
+    }
+
+    .live-event-badge i {
+      color: var(--gold);
+      animation: liveRingPulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes liveRingPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .event-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .wish-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .wish-name-field-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .wish-form input,
+    .wish-form select,
+    .wish-form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.85);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+
+    .wish-form input[readonly] {
+      background: rgba(244, 236, 227, 0.9);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      cursor: not-allowed;
+      padding-right: 34px;
+    }
+
+    .name-lock-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--gold-dark);
+      display: none;
+      pointer-events: none;
+    }
+
+    .wish-form textarea {
+      height: 62px;
+      resize: none;
+    }
+
+    .wishes-list {
+      width: 100%;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+      text-align: left;
+    }
+
+    .wishes-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .wishes-list::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 4px;
+    }
+
+    .wish-item {
+      background: rgba(255, 255, 255, 0.75);
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .wish-item strong {
+      font-size: 12px;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .wish-item p {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .luxury-card {
+      width: 100%;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(74, 60, 49, 0.08);
+    }
+
+    .luxury-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .luxury-card p {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .wallet-number {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 4.8vw, 20px);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--ink-primary);
+      margin: 10px 0;
+    }
+
+    /* ==================================================
+       TOMBOL NAVIGASI DENGAN EFEK GLOW EMAS
+    ================================================== */
+    .nav-footer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      z-index: 20;
+    }
+
+    .btn-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--gold);
+      color: var(--ink-primary);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(74, 60, 49, 0.1);
+      transition: all 0.28s ease;
+    }
+
+    .btn-pill:hover:not(:disabled), .btn-pill:active:not(:disabled) {
+      background: var(--ink-primary);
+      color: var(--paper-light);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px var(--gold-glow), 0 4px 14px rgba(74, 60, 49, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-pill.primary-fill {
+      background: var(--ink-primary);
+      color: var(--paper-light);
+      border-color: var(--ink-primary);
+    }
+
+    .btn-pill.primary-fill:hover:not(:disabled), .btn-pill.primary-fill:active:not(:disabled) {
+      background: var(--gold-dark);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .btn-icon-only {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* ==================================================
+       TOMBOL MUSIK & ANIMASI GELOMBANG SUARA
+    ================================================== */
+    .music-float {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      z-index: 40;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .music-float:hover {
+      box-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .sound-wave {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .sound-wave span {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      background-color: var(--gold-dark);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-float.playing .sound-wave span {
+      animation: waveBounce 0.9s ease-in-out infinite;
+    }
+
+    .music-float.playing .sound-wave span:nth-child(1) { animation-delay: 0.0s; }
+    .music-float.playing .sound-wave span:nth-child(2) { animation-delay: 0.2s; }
+    .music-float.playing .sound-wave span:nth-child(3) { animation-delay: 0.4s; }
+    .music-float.playing .sound-wave span:nth-child(4) { animation-delay: 0.15s; }
+
+    @keyframes waveBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* ==================================================
+       TOAST NOTIFICATION PINTAR
+    ================================================== */
+    .toast-notification {
+      position: absolute;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      background: rgba(74, 60, 49, 0.95);
+      color: var(--paper-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-notification i {
+      color: #e5c384;
+    }
+
+    /* Pop-up Modal */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 36, 29, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-box {
+      background: var(--paper-light);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .modal-box i {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER LAYAR MUAT AWAL -->
+  <div class="preloader-overlay" id="preloader">
+    <div class="preloader-badge">
+      <span>E & K</span>
+    </div>
+    <div class="preloader-text">Memuat Undangan...</div>
+  </div>
+
+  <!-- AUDIO BACKSOUND -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://files.catbox.moe/qya7yt.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- STAGE UTAMA (RESPONSIVE MOBILE & DESKTOP) -->
+  <main class="invitation-stage" id="invitationStage">
+
+    <!-- CONTAINER EFEK KELOPAK BUNGA MELAYANG -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- TOMBOL KONTROL MUSIK + ANIMASI GELOMBANG SUARA -->
+    <button class="music-float" id="musicBtn" onclick="toggleMusic()" aria-label="Putar/Jeda Musik">
+      <i class="fa-solid fa-music" style="color: var(--gold-dark);"></i>
+      <div class="sound-wave">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+
+    <!-- INDIKATOR HALAMAN BERBENTUK IKON -->
+    <nav class="page-indicator-bar" aria-label="Navigasi Halaman">
+      <button class="page-dot-icon active" onclick="goToPage(0)" title="Sampul"><i class="fa-solid fa-envelope-open"></i></button>
+      <button class="page-dot-icon" onclick="goToPage(1)" title="Mempelai"><i class="fa-solid fa-heart"></i></button>
+      <button class="page-dot-icon" onclick="goToPage(2)" title="Akad Nikah"><i class="fa-solid fa-ring"></i></button>
+      <button class="page-dot-icon" onclick="goToPage(3)" title="Resepsi"><i class="fa-solid fa-calendar-check"></i></button>
+      <button class="page-dot-icon" onclick="goToPage(4)" title="Ucapan & Doa"><i class="fa-solid fa-comment-dots"></i></button>
+      <button class="page-dot-icon" onclick="goToPage(5)" title="Tanda Kasih"><i class="fa-solid fa-gift"></i></button>
+      <button class="page-dot-icon" onclick="goToPage(6)" title="Penutup"><i class="fa-solid fa-hands-praying"></i></button>
+    </nav>
+
+    <!-- ==================================================
+         PINTU 3D DENGAN GAMBAR KUSTOM & SHIMMER SEGEL
+    ================================================== -->
+    <div class="doors-wrapper" id="doorsWrapper" onclick="openDoors()">
+      <div class="door-panel door-left"></div>
+      <div class="door-panel door-right"></div>
+
+      <div class="door-seal">
+        <span class="seal-monogram">E & K</span>
+        <span class="seal-hint">Buka</span>
+      </div>
+    </div>
+
+    <!-- BINGKAI ARCH -->
+    <div class="arch-frame"></div>
+
+    <!-- ==================================================
+         KONTEN HALAMAN BERURUTAN (SUPPORT SWIPE & KEYBOARD)
+    ================================================== -->
+    <div class="pages-container" id="pagesContainer">
+
+      <!-- HALAMAN 1: HOME PAGE -->
+      <section class="page-slide" id="page-0">
+        <div class="page-body">
+          <p class="salam-text anim-item delay-1">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </p>
+          <span class="cinzel-label anim-item delay-2">The Wedding Of</span>
+
+          <h1 class="dancing-name anim-item delay-3">
+            Erza
+            <span class="amp">&</span>
+            Karina
+          </h1>
+
+          <p class="anim-item delay-4" style="font-size: 15px; font-weight: 600; color: var(--ink-primary);">
+            Ahad, 20 Desember 2026
+          </p>
+
+          <div class="guest-card anim-item delay-5">
+            <div class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i:</div>
+            <div class="guest-name-display" id="guestRecipientName">Tamu Undangan</div>
+          </div>
+
+          <!-- 3. TOMBOL BAGIKAN / SALIN LINK PERSONAL -->
+          <div class="share-link-wrap anim-item delay-5">
+            <button type="button" class="btn-mini-pill" onclick="copyPersonalInviteLink()">
+              <i class="fa-solid fa-link"></i> Salin Link Undangan
+            </button>
+            <button type="button" class="btn-mini-pill" onclick="sharePersonalInviteLink()">
+              <i class="fa-solid fa-share-nodes"></i> Bagikan
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-footer anim-item delay-5">
+          <button class="btn-pill" onclick="goToPage(1)">
+            Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: MEMPELAI & WALI -->
+      <section class="page-slide" id="page-1">
+        <div class="page-body">
+          <span class="cinzel-label anim-item delay-1" style="margin-bottom: 8px;">Mempelai</span>
+
+          <!-- FOTO MEMPELAI BESAR SEUKURAN KOTAK -->
+          <div class="couple-photo-frame anim-item delay-1">
+            <img src="https://files.catbox.moe/tr22rv.jpg" alt="Foto Mempelai Erza & Karina">
+          </div>
+
+          <div class="person-block anim-item delay-2">
+            <h2>Muhammad Ersa Syauqy, S.H, M.Sos.</h2>
+            <p>
+              Putra dari Bapak H. Syafi' Sugianto, S.Pd.<br>
+              & Ibu Erna Susanah, S.Pd.
+            </p>
+          </div>
+
+          <div class="gold-divider anim-item delay-3">&</div>
+
+          <div class="person-block anim-item delay-4">
+            <h2>Icha Afcarina</h2>
+            <p>
+              Putri dari Bapak Hariyanto<br>
+              & Ibu Mutma'inah
+            </p>
+          </div>
+
+          <p class="doa-quote anim-item delay-5">
+            "Dengan penuh rasa syukur dan kerendahan hati, kami memohon doa restu agar pernikahan kami menjadi keluarga yang sakinah, mawaddah, warahmah serta selalu dalam lindungan Allah SWT."
+          </p>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-pill btn-icon-only" onclick="goToPage(0)" aria-label="Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="btn-pill" onclick="goToPage(2)">
+            Jadwal Akad <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 3: AKAD NIKAH -->
+      <section class="page-slide" id="page-2">
+        <div class="page-body">
+          <span class="cinzel-label anim-item delay-1">Rangkaian Acara</span>
+          <h2 class="dancing-title anim-item delay-2">
+            Intimate Akad Nikah
+          </h2>
+
+          <div class="event-photo-frame anim-item delay-2">
+            <img src="https://files.catbox.moe/tb3ca1.jpg" alt="Foto Galeri Akad">
+          </div>
+
+          <div class="date-badge anim-item delay-3">17 Desember 2026</div>
+          <p class="location-text anim-item delay-3">
+            <i class="fa-solid fa-location-dot" style="color: var(--gold);"></i>
+            Tembokrejo, Kec. Muncar, Banyuwangi
+          </p>
+
+          <div id="akadCountdown" class="countdown-row anim-item delay-4"></div>
+
+          <!-- 6. SIMPAN GOOGLE KALENDER & UNDUH FILE .ICS (AKAD) -->
+          <div class="event-actions-group anim-item delay-5">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Erza+%26+Karina&dates=20261217T010000Z/20261217T030000Z&details=Intimate+Akad+Nikah+Muhammad+Ersa+Syauqy+%26+Icha+Afcarina&location=Tembokrejo%2C+Kec.+Muncar%2C+Banyuwangi" target="_blank" rel="noopener noreferrer" class="btn-pill" style="padding: 8px 14px; font-size: 11px;">
+              <i class="fa-regular fa-calendar-plus"></i> Google Kalender
+            </a>
+            <button type="button" onclick="downloadEventIcs('akad')" class="btn-pill" style="padding: 8px 14px; font-size: 11px;">
+              <i class="fa-solid fa-calendar-day"></i> Simpan .ics
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-pill btn-icon-only" onclick="goToPage(1)" aria-label="Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="btn-pill" onclick="goToPage(3)">
+            Jadwal Resepsi <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 4: RESEPSI & TASYAKURAN -->
+      <section class="page-slide" id="page-3">
+        <div class="page-body">
+          <span class="cinzel-label anim-item delay-1">Rangkaian Acara</span>
+          <h2 class="dancing-title anim-item delay-2" style="margin-bottom: 12px;">
+            Resepsi Tasyakuran
+          </h2>
+
+          <div class="date-badge anim-item delay-3">20 Desember 2026</div>
+          <p class="location-text anim-item delay-3">
+            <i class="fa-solid fa-location-dot" style="color: var(--gold);"></i>
+            Kedungwungu, Tegaldlimo, Banyuwangi
+          </p>
+
+          <div id="resepsiCountdown" class="countdown-row anim-item delay-4"></div>
+
+          <!-- 6. SIMPAN GOOGLE KALENDER, .ICS & GOOGLE MAPS (RESEPSI) -->
+          <div class="event-actions-group anim-item delay-5">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Erza+%26+Karina&dates=20261220T030000Z/20261220T070000Z&details=Resepsi+Tasyakuran+Pernikahan+Erza+%26+Karina&location=Kedungwungu%2C+Tegaldlimo%2C+Banyuwangi" target="_blank" rel="noopener noreferrer" class="btn-pill" style="padding: 8px 13px; font-size: 11px;">
+              <i class="fa-regular fa-calendar-plus"></i> Google Kalender
+            </a>
+            <button type="button" onclick="downloadEventIcs('resepsi')" class="btn-pill" style="padding: 8px 13px; font-size: 11px;">
+              <i class="fa-solid fa-calendar-day"></i> Simpan .ics
+            </button>
+            <a href="https://maps.google.com/?q=Erza+Roll+Banyuwangi" target="_blank" rel="noopener noreferrer" class="btn-pill" style="padding: 8px 13px; font-size: 11px;">
+              <i class="fa-solid fa-map-location-dot"></i> Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-pill btn-icon-only" onclick="goToPage(2)" aria-label="Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="btn-pill" onclick="goToPage(4)">
+            Ucapan & Doa <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 5: UCAPAN & DOA RESTU -->
+      <section class="page-slide" id="page-4">
+        <div class="page-body">
+          <span class="cinzel-label anim-item delay-1">Buku Tamu</span>
+          <h2 class="dancing-title anim-item delay-2" style="font-size: 34px;">Ucapan & Do'a Restu</h2>
+
+          <div class="wish-form anim-item delay-3">
+            <!-- 5. NAMA TAMU TERKUNCI JIKA DARI URL PARAMETER (?to=) -->
+            <div class="wish-name-field-wrap">
+              <input id="guestNameInput" type="text" placeholder="Nama Anda" oninput="syncWhatsAppRsvp()">
+              <i class="fa-solid fa-lock name-lock-icon" id="nameLockIcon" title="Nama tamu otomatis dari undangan"></i>
+            </div>
+            <select id="guestStatusInput" onchange="syncWhatsAppRsvp()">
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+              <option value="Ragu-ragu">Ragu-ragu</option>
+            </select>
+            <textarea id="guestMessageInput" placeholder="Tuliskan doa restu terbaik Anda..." oninput="syncWhatsAppRsvp()"></textarea>
+            <!-- 2. TOMBOL KIRIM DENGAN STATUS LOADING & DISABLE -->
+            <button id="sendWishBtn" class="btn-pill primary-fill" style="justify-content: center;" onclick="sendWish()">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Ucapan
+            </button>
+          </div>
+
+          <div class="wishes-list anim-item delay-4" id="wishesFeed">
+            <div class="wish-item">
+              <strong>Pak Jokowi (Hadir)</strong>
+              <p>Selamat untuk Erza & Karina! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+            </div>
+            <div class="wish-item">
+              <strong>Santri NU (Hadir)</strong>
+              <p>Ampun supe tahlil rien, sak durunge Allohumma janibne hehe.....</p>
+            </div>
+            <div class="wish-item">
+              <strong>Mas Gibran (Hadir)</strong>
+              <p>Selamat menempuh hidup baru, semoga bahagia selalu sampai kakek nenek.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-pill btn-icon-only" onclick="goToPage(3)" aria-label="Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="btn-pill" onclick="goToPage(5)">
+            Tanda Kasih <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 6: TANDA KASIH DIGITAL & WHATSAPP RSVP TERINTEGRASI -->
+      <section class="page-slide" id="page-5">
+        <div class="page-body">
+          <span class="cinzel-label anim-item delay-1" style="margin-bottom: 10px;">Wedding Gift</span>
+
+          <div class="luxury-card anim-item delay-2">
+            <h3>Tanda Kasih Digital</h3>
+            <p>DANA / OVO / GoPay</p>
+            <p style="margin-top: 4px;">
+              Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih dapat melalui E-wallet berikut:
+            </p>
+            <div class="wallet-number" id="walletNumber">0878-5034-9256</div>
+            <button class="btn-pill" id="copyBtn" onclick="copyWallet()" style="padding: 8px 18px; font-size: 11px;">
+              <i class="fa-solid fa-copy"></i> Salin Nomor
+            </button>
+          </div>
+
+          <div class="luxury-card anim-item delay-3" style="margin-bottom: 0;">
+            <h3>Kirim Pesan Langsung</h3>
+            <p style="margin-bottom: 10px;">
+              Konfirmasi kehadiran atau kirimkan pesan hangat secara langsung melalui WhatsApp.
+            </p>
+            <a id="waRsvpLink" href="https://wa.me/6283879463716?text=Halo%2C%20saya%20Tamu%20Undangan%2C%20konfirmasi%20hadir%3A%20Hadir." target="_blank" rel="noopener noreferrer" class="btn-pill primary-fill" style="padding: 8px 20px; font-size: 11px;">
+              <i class="fa-brands fa-whatsapp"></i> Kirim Pesan WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-pill btn-icon-only" onclick="goToPage(4)" aria-label="Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="btn-pill" onclick="goToPage(6)">
+            Penutup <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 7: PENUTUP & DOWNLOAD KARTU UNDANGAN PDF -->
+      <section class="page-slide" id="page-6">
+        <div class="page-body">
+          <i class="fa-solid fa-hands-praying anim-item delay-1" style="font-size: 30px; color: var(--gold); margin-bottom: 8px;"></i>
+          <h2 class="dancing-title anim-item delay-2" style="font-size: 36px; margin-bottom: 6px;">
+            Terima Kasih
+          </h2>
+          <p class="anim-item delay-3" style="font-size: 12px; line-height: 1.55; color: var(--ink-secondary); max-width: 295px;">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+          </p>
+
+          <div class="gold-divider anim-item delay-4" style="margin: 10px 0 6px 0;">Wassalamu'alaikum</div>
+
+          <h3 class="anim-item delay-4" style="font-family: 'Dancing Script', cursive; font-size: 32px; font-weight: 700; color: var(--ink-primary);">
+            Erza & Karina
+          </h3>
+
+          <div class="family-closing anim-item delay-5">
+            <span class="family-names">
+              Keluarga Bapak Syafi' Sugianto & Ibu Erna Susana<br>
+              Serta Keluarga Bapak Hariyanto & Ibu Mutmainah
+            </span>
+            <span class="family-happy">Yang Berbahagia</span>
+          </div>
+
+          <!-- 7. UNDUH KARTU UNDANGAN PDF + DESKRIPSI PANDUAN SIMPAN -->
+          <div class="pdf-download-card anim-item delay-5">
+            <p class="pdf-download-desc">
+              Simpan versi ringkas kartu undangan (tanggal, lokasi & nama Anda) dalam format <strong>PDF</strong> agar mudah dibuka kapan saja tanpa koneksi internet.
+            </p>
+            <button type="button" id="downloadPdfBtn" class="btn-pill" onclick="downloadInvitationPdf()" style="padding: 8px 18px; font-size: 11px;">
+              <i class="fa-solid fa-file-pdf" style="color: #b5453b;"></i> Download Kartu Undangan (PDF)
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-footer anim-item delay-5">
+          <button class="btn-pill btn-icon-only" onclick="goToPage(5)" aria-label="Sebelumnya">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="btn-pill primary-fill" onclick="closeDoors()">
+            <i class="fa-solid fa-door-closed"></i> Tutup Undangan
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- TOAST NOTIFICATION PINTAR -->
+    <div class="toast-notification" id="toastNotif">
+      <i class="fa-solid fa-circle-check"></i>
+      <span id="toastText">Berhasil disalin!</span>
+    </div>
+
+    <!-- POP-UP MODAL -->
+    <div class="modal-backdrop" id="customModal">
+      <div class="modal-box">
+        <i class="fa-solid fa-sparkles"></i>
+        <p id="modalMessageText">Terimakasih atas doa & ucapan ✨, panjang umur untuk semua hal-hal baik</p>
+        <button class="btn-pill primary-fill" onclick="closeModal()">Sama-sama</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4f_C95nLjsm5vhKDsrO1zzhoqjqe70M5cQEyp-CwpbIwTQ9_WEhbXAzLj5F0TsRIq/exec';
+
+    const doorsWrapper = document.getElementById("doorsWrapper");
+    const pages = document.querySelectorAll(".page-slide");
+    const pageIcons = document.querySelectorAll(".page-dot-icon");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let musicPlaying = false;
+    let isDoorOpen = false;
+    let currentPageIndex = 0;
+    let lastSubmittedWish = "";
+    let isGuestNameLocked = false;
+    let lockedGuestName = "";
+
+    // Menyimpan referensi interval aktif agar dapat dibersihkan saat closeDoors()
+    let activeIntervals = [];
+    let doorCloseTimeout = null;
+    let toastTimeout = null;
+
+    /* ==================================================
+       TOAST HELPER
+    ================================================== */
+    function showToast(message) {
+      const toast = document.getElementById("toastNotif");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+
+      toastText.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    /* ==================================================
+       1. FALLBACK CLIPBOARD HELPER (MODERN + LEGACY)
+    ================================================== */
+    function copyTextSafely(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopyText(text));
+      }
+      return legacyCopyText(text);
+    }
+
+    function legacyCopyText(text) {
+      return new Promise((resolve, reject) => {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "0";
+        textArea.setAttribute("readonly", "");
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, textArea.value.length);
+
+        try {
+          const successful = document.execCommand("copy");
+          document.body.removeChild(textArea);
+          if (successful) resolve();
+          else reject(new Error("execCommand gagal"));
+        } catch (err) {
+          document.body.removeChild(textArea);
+          reject(err);
+        }
+      });
+    }
+
+    /* ==================================================
+       PRELOADER & PEMUATAN GAMBAR PINTU
+    ================================================== */
+    function hidePreloader() {
+      const preloader = document.getElementById("preloader");
+      if (preloader) {
+        preloader.classList.add("hidden");
+      }
+    }
+
+    const doorImg = new Image();
+    doorImg.src = "https://files.catbox.moe/bnwc2p.jpg";
+    doorImg.onload = () => setTimeout(hidePreloader, 450);
+    doorImg.onerror = () => hidePreloader();
+    setTimeout(hidePreloader, 3500);
+
+    /* ==================================================
+       EFEK KELOPAK BUNGA MELAYANG
+    ================================================== */
+    function createFallingPetals() {
+      const container = document.getElementById("petalsContainer");
+      if (!container || container.children.length > 0) return;
+
+      const petalCount = 16;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        const size = Math.random() * 7 + 6;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 0.7}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${Math.random() * 6 + 7}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(petal);
+      }
+    }
+
+    function clearFallingPetals() {
+      const container = document.getElementById("petalsContainer");
+      if (container) {
+        container.innerHTML = "";
+      }
+    }
+
+    /* ==================================================
+       4. PEMBERSIHAN INTERVAL SAAT PINTU DITUTUP
+    ================================================== */
+    function clearAllIntervals() {
+      activeIntervals.forEach(id => clearInterval(id));
+      activeIntervals = [];
+    }
+
+    function startAllCountdowns() {
+      clearAllIntervals();
+      initCountdown(new Date("December 17, 2026 08:00:00").getTime(), "akadCountdown");
+      initCountdown(new Date("December 20, 2026 10:00:00").getTime(), "resepsiCountdown");
+    }
+
+    /* ==================================================
+       BUKA & TUTUP PINTU 3D
+    ================================================== */
+    function openDoors() {
+      if (isDoorOpen) return;
+      clearTimeout(doorCloseTimeout);
+      isDoorOpen = true;
+      goToPage(0);
+      doorsWrapper.classList.add("is-open");
+      createFallingPetals();
+      startAllCountdowns();
+
+      music.play().then(() => {
+        musicPlaying = true;
+        musicBtn.classList.add("playing");
+      }).catch(err => {
+        console.log("Autoplay dicegah browser:", err);
+      });
+    }
+
+    function closeDoors() {
+      isDoorOpen = false;
+      doorsWrapper.classList.remove("is-open");
+
+      // Bersihkan interval countdown, kelopak melayang, dan jeda musik saat ditutup
+      clearAllIntervals();
+      clearFallingPetals();
+
+      if (musicPlaying) {
+        music.pause();
+        musicPlaying = false;
+        musicBtn.classList.remove("playing");
+      }
+
+      clearTimeout(doorCloseTimeout);
+      doorCloseTimeout = setTimeout(() => {
+        if (!isDoorOpen) {
+          pages.forEach(p => p.classList.remove("active"));
+        }
+      }, 2400);
+    }
+
+    /* ==================================================
+       NAVIGASI HALAMAN & UPDATE INDIKATOR IKON
+    ================================================== */
+    function goToPage(index) {
+      if (index < 0 || index >= pages.length) return;
+      currentPageIndex = index;
+
+      pages.forEach((page, i) => {
+        if (i === index) {
+          page.classList.add("active");
+          page.scrollTop = 0;
+        } else {
+          page.classList.remove("active");
+        }
+      });
+
+      pageIcons.forEach((icon, i) => {
+        if (i === index) {
+          icon.classList.add("active");
+        } else {
+          icon.classList.remove("active");
+        }
+      });
+    }
+
+    /* ==================================================
+       TOUCH GESTURE (SWIPE KIRI / KANAN)
+    ================================================== */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const pagesContainer = document.getElementById("pagesContainer");
+
+    pagesContainer.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    pagesContainer.addEventListener("touchend", (e) => {
+      if (!isDoorOpen) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+
+      if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX > 0 && currentPageIndex < pages.length - 1) {
+          goToPage(currentPageIndex + 1);
+        } else if (diffX < 0 && currentPageIndex > 0) {
+          goToPage(currentPageIndex - 1);
+        }
+      }
+    }, { passive: true });
+
+    /* ==================================================
+       NAVIGASI KEYBOARD DI DESKTOP (PANAH KIRI / KANAN)
+    ================================================== */
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (!isDoorOpen && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openDoors();
+        return;
+      }
+
+      if (isDoorOpen) {
+        if (e.key === "ArrowRight" && currentPageIndex < pages.length - 1) {
+          goToPage(currentPageIndex + 1);
+        } else if (e.key === "ArrowLeft" && currentPageIndex > 0) {
+          goToPage(currentPageIndex - 1);
+        }
+      }
+    });
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        music.pause();
+        musicPlaying = false;
+        musicBtn.classList.remove("playing");
+      } else {
+        music.play();
+        musicPlaying = true;
+        musicBtn.classList.add("playing");
+      }
+    }
+
+    /* ==================================================
+       3. TOMBOL BAGIKAN / SALIN LINK PERSONAL (?to=)
+    ================================================== */
+    function getPersonalInviteUrl() {
+      const url = new URL(window.location.href);
+      const guestName = document.getElementById("guestRecipientName").textContent.trim();
+      if (guestName && guestName !== "Tamu Undangan") {
+        url.searchParams.set("to", guestName);
+      }
+      return url.toString();
+    }
+
+    function copyPersonalInviteLink() {
+      const inviteUrl = getPersonalInviteUrl();
+      copyTextSafely(inviteUrl)
+        .then(() => showToast("Link undangan personal berhasil disalin!"))
+        .catch(() => showModal("Salin tautan berikut:<br><small>" + escapeHtml(inviteUrl) + "</small>"));
+    }
+
+    function sharePersonalInviteLink() {
+      const inviteUrl = getPersonalInviteUrl();
+      const guestName = document.getElementById("guestRecipientName").textContent.trim();
+      const shareData = {
+        title: "The Wedding of Erza & Karina",
+        text: `Kepada Yth. ${guestName}, kami mengundang Anda untuk hadir di pernikahan Erza & Karina (Ahad, 20 Desember 2026).`,
+        url: inviteUrl
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        copyPersonalInviteLink();
+      }
+    }
+
+    /* ==================================================
+       5. SINKRONISASI & KUNCI NAMA TAMU DI KOLOM UCAPAN
+    ================================================== */
+    function syncWhatsAppRsvp() {
+      const nameInputEl = document.getElementById("guestNameInput");
+      if (isGuestNameLocked && lockedGuestName) {
+        nameInputEl.value = lockedGuestName;
+      }
+
+      const nameInput = nameInputEl.value.trim();
+      const statusInput = document.getElementById("guestStatusInput").value;
+      const msgInput = document.getElementById("guestMessageInput").value.trim() || lastSubmittedWish;
+
+      const finalName = (isGuestNameLocked ? lockedGuestName : nameInput) || document.getElementById("guestRecipientName").textContent || "Tamu Undangan";
+      let waText = `Halo, saya ${finalName}, konfirmasi hadir: ${statusInput}.`;
+      if (msgInput) {
+        waText += ` Ucapan: ${msgInput}`;
+      }
+
+      const waLink = document.getElementById("waRsvpLink");
+      if (waLink) {
+        waLink.href = `https://wa.me/6283879463716?text=${encodeURIComponent(waText)}`;
+      }
+    }
+
+    function applyGuestFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rawTo = params.get("to");
+        if (rawTo) {
+          const cleanName = rawTo.replace(/\+/g, " ").replace(/\s+/g, " ").trim();
+          if (cleanName) {
+            document.getElementById("guestRecipientName").textContent = cleanName;
+            const nameInputEl = document.getElementById("guestNameInput");
+            const lockIcon = document.getElementById("nameLockIcon");
+            nameInputEl.value = cleanName;
+            nameInputEl.setAttribute("readonly", "readonly");
+            isGuestNameLocked = true;
+            lockedGuestName = cleanName;
+            if (lockIcon) lockIcon.style.display = "block";
+          }
+        }
+      } catch (e) {}
+      syncWhatsAppRsvp();
+    }
+
+    /* ==================================================
+       COUNTDOWN DINAMIS DENGAN LENCANA HARI-H
+    ================================================== */
+    function initCountdown(targetDate, elementId) {
+      const updateTimer = () => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+        const container = document.getElementById(elementId);
+        if (!container) return true;
+
+        if (distance < 0) {
+          container.innerHTML = `
+            <div class="live-event-badge">
+              <i class="fa-solid fa-rings-wedding fa-heart"></i>
+              <span>Acara Sedang Berlangsung</span>
+            </div>
+          `;
+          return true;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        container.innerHTML = `
+          <div class="cd-box"><div class="cd-num">${days}</div><div class="cd-lbl">Hari</div></div>
+          <div class="cd-box"><div class="cd-num">${hours}</div><div class="cd-lbl">Jam</div></div>
+          <div class="cd-box"><div class="cd-num">${minutes}</div><div class="cd-lbl">Menit</div></div>
+          <div class="cd-box"><div class="cd-num">${seconds}</div><div class="cd-lbl">Detik</div></div>
+        `;
+        return false;
+      };
+
+      if (!updateTimer()) {
+        const timer = setInterval(() => {
+          if (updateTimer()) clearInterval(timer);
+        }, 1000);
+        activeIntervals.push(timer);
+      }
+    }
+
+    startAllCountdowns();
+
+    /* ==================================================
+       6. UNDUH FILE .ICS (APPLE / ANDROID / OUTLOOK CALENDAR)
+    ================================================== */
+    function downloadEventIcs(eventType) {
+      const events = {
+        akad: {
+          uid: "akad-erza-karina-20261217@undangan",
+          dtStart: "20261217T010000Z", // 08:00 WIB
+          dtEnd: "20261217T030000Z",   // 10:00 WIB
+          summary: "Intimate Akad Nikah Erza & Karina",
+          description: "Intimate Akad Nikah Muhammad Ersa Syauqy, S.H, M.Sos. & Icha Afcarina",
+          location: "Tembokrejo, Kec. Muncar, Banyuwangi",
+          filename: "Akad-Nikah-Erza-Karina.ics"
+        },
+        resepsi: {
+          uid: "resepsi-erza-karina-20261220@undangan",
+          dtStart: "20261220T030000Z", // 10:00 WIB
+          dtEnd: "20261220T070000Z",   // 14:00 WIB
+          summary: "Resepsi Tasyakuran Erza & Karina",
+          description: "Resepsi Tasyakuran Pernikahan Muhammad Ersa Syauqy, S.H, M.Sos. & Icha Afcarina",
+          location: "Kedungwungu, Tegaldlimo, Banyuwangi",
+          filename: "Resepsi-Erza-Karina.ics"
+        }
+      };
+
+      const ev = events[eventType];
+      if (!ev) return;
+
+      const dtStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//The Wedding of Erza & Karina//ID",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:${ev.uid}`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${ev.dtStart}`,
+        `DTEND:${ev.dtEnd}`,
+        `SUMMARY:${ev.summary}`,
+        `DESCRIPTION:${ev.description}`,
+        `LOCATION:${ev.location}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT60M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Pengingat: ${ev.summary}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = ev.filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("File kalender (.ics) berhasil diunduh!");
+    }
+
+    /* ==================================================
+       BUKU TAMU REAL-TIME + 2. STATUS LOADING & DISABLE
+    ================================================== */
+    function escapeHtml(text) {
+      return text ? text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : "";
+    }
+
+    function loadWishes() {
+      fetch(SCRIPT_URL)
+        .then(res => res.json())
+        .then(wishes => {
+          if (wishes && wishes.length > 0) {
+            const feed = document.getElementById("wishesFeed");
+            feed.innerHTML = "";
+            wishes.forEach(item => {
+              const nama = item.nama || item.name || "Tamu";
+              const status = item.kehadiran || item.status || "";
+              const ucapan = item.ucapan || item.message || "";
+              const card = document.createElement("div");
+              card.className = "wish-item";
+              card.innerHTML = `<strong>${escapeHtml(nama)}${status ? ` (${escapeHtml(status)})` : ""}</strong><p>${escapeHtml(ucapan)}</p>`;
+              feed.appendChild(card);
+            });
+          }
+        })
+        .catch(() => {});
+    }
+
+    let isSendingWish = false;
+    function sendWish() {
+      if (isSendingWish) return;
+
+      const nameInputEl = document.getElementById("guestNameInput");
+      const name = (isGuestNameLocked ? lockedGuestName : nameInputEl.value).trim();
+      const status = document.getElementById("guestStatusInput").value;
+      const message = document.getElementById("guestMessageInput").value.trim();
+      const sendBtn = document.getElementById("sendWishBtn");
+
+      if (!name || !message) {
+        showModal("Silakan isi nama dan ucapan Anda terlebih dahulu.");
+        return;
+      }
+
+      isSendingWish = true;
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+
+      lastSubmittedWish = message;
+      syncWhatsAppRsvp();
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nama: name, kehadiran: status, ucapan: message })
+      })
+      .catch(() => {})
+      .finally(() => {
+        const feed = document.getElementById("wishesFeed");
+        const newCard = document.createElement("div");
+        newCard.className = "wish-item";
+        newCard.innerHTML = `<strong>${escapeHtml(name)} (${escapeHtml(status)})</strong><p>${escapeHtml(message)}</p>`;
+        feed.prepend(newCard);
+        feed.scrollTop = 0;
+
+        document.getElementById("guestMessageInput").value = "";
+        isSendingWish = false;
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Ucapan`;
+
+        showModal("Terimakasih atas doa & ucapan ✨, panjang umur untuk semua hal-hal baik");
+      });
+    }
+
+    /* ==================================================
+       SALIN REKENING PINTAR + FALLBACK CLIPBOARD
+    ================================================== */
+    function copyWallet() {
+      const num = document.getElementById("walletNumber").innerText.trim();
+      const btn = document.getElementById("copyBtn");
+
+      copyTextSafely(num)
+        .then(() => {
+          btn.innerHTML = `<i class="fa-solid fa-check"></i> Tersalin`;
+          showToast("Nomor rekening berhasil disalin!");
+          setTimeout(() => {
+            btn.innerHTML = `<i class="fa-solid fa-copy"></i> Salin Nomor`;
+          }, 2600);
+        })
+        .catch(() => {
+          showModal("Nomor E-Wallet:<br><strong>" + escapeHtml(num) + "</strong>");
+        });
+    }
+
+    /* ==================================================
+       7. DOWNLOAD KARTU UNDANGAN PDF (HALAMAN PENUTUP)
+    ================================================== */
+    function downloadInvitationPdf() {
+      const btn = document.getElementById("downloadPdfBtn");
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showModal("Fitur pembuatan PDF sedang dimuat. Silakan coba beberapa detik lagi.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyiapkan PDF...`;
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: "a5" // 148 x 210 mm
+        });
+
+        const pageW = 148;
+        const pageH = 210;
+        const guestName = document.getElementById("guestRecipientName").textContent.trim() || "Tamu Undangan";
+
+        // Latar kertas krem mewah
+        doc.setFillColor(244, 236, 227);
+        doc.rect(0, 0, pageW, pageH, "F");
+
+        // Bingkai luar & dalam emas
+        doc.setDrawColor(176, 141, 87);
+        doc.setLineWidth(0.8);
+        doc.roundedRect(9, 9, pageW - 18, pageH - 18, 6, 6, "S");
+
+        doc.setLineWidth(0.3);
+        doc.roundedRect(12, 12, pageW - 24, pageH - 24, 4, 4, "S");
+
+        // Header
+        doc.setFont("times", "italic");
+        doc.setFontSize(9.5);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Assalamu'alaikum Warahmatullahi Wabarakatuh", pageW / 2, 26, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.setTextColor(140, 109, 63);
+        doc.text("THE WEDDING OF", pageW / 2, 34, { align: "center" });
+
+        // Nama Panggilan Mempelai
+        doc.setFont("times", "bolditalic");
+        doc.setFontSize(28);
+        doc.setTextColor(74, 60, 49);
+        doc.text("Erza & Karina", pageW / 2, 47, { align: "center" });
+
+        // Garis pembatas
+        doc.setDrawColor(176, 141, 87);
+        doc.line(44, 52, pageW - 44, 52);
+
+        // Nama Lengkap & Orang Tua
+        doc.setFont("times", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(74, 60, 49);
+        doc.text("Muhammad Ersa Syauqy, S.H, M.Sos.", pageW / 2, 61, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Putra dari Bapak H. Syafi' Sugianto, S.Pd. & Ibu Erna Susanah, S.Pd.", pageW / 2, 66, { align: "center" });
+
+        doc.setFont("times", "italic");
+        doc.setFontSize(11);
+        doc.setTextColor(176, 141, 87);
+        doc.text("&", pageW / 2, 72.5, { align: "center" });
+
+        doc.setFont("times", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(74, 60, 49);
+        doc.text("Icha Afcarina", pageW / 2, 79, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Putri dari Bapak Hariyanto & Ibu Mutma'inah", pageW / 2, 84, { align: "center" });
+
+        // Kotak Rangkaian Acara
+        doc.setFillColor(250, 246, 241);
+        doc.setDrawColor(210, 188, 152);
+        doc.roundedRect(18, 92, pageW - 36, 46, 4, 4, "FD");
+
+        // Akad
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(140, 109, 63);
+        doc.text("INTIMATE AKAD NIKAH", pageW / 2, 100, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(74, 60, 49);
+        doc.text("Kamis, 17 Desember 2026 | Pukul 08.00 WIB", pageW / 2, 105.5, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Tembokrejo, Kec. Muncar, Banyuwangi", pageW / 2, 110.5, { align: "center" });
+
+        // Garis tipis tengah kotak
+        doc.line(30, 115, pageW - 30, 115);
+
+        // Resepsi
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(140, 109, 63);
+        doc.text("RESEPSI TASYAKURAN", pageW / 2, 122, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(74, 60, 49);
+        doc.text("Ahad, 20 Desember 2026 | Pukul 10.00 WIB - Selesai", pageW / 2, 127.5, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Kedungwungu, Tegaldlimo, Banyuwangi", pageW / 2, 132.5, { align: "center" });
+
+        // Kotak Kepada Yth (Tamu)
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(26, 145, pageW - 52, 21, 3.5, 3.5, "FD");
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Kepada Yth. Bapak/Ibu/Saudara/i:", pageW / 2, 152, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(74, 60, 49);
+        const safeGuestPdf = guestName.length > 34 ? guestName.substring(0, 34) + "..." : guestName;
+        doc.text(safeGuestPdf, pageW / 2, 159.5, { align: "center" });
+
+        // Penutup
+        doc.setFont("times", "italic");
+        doc.setFontSize(8.8);
+        doc.setTextColor(122, 104, 88);
+        doc.text("Merupakan suatu kehormatan dan kebahagiaan bagi kami", pageW / 2, 176, { align: "center" });
+        doc.text("apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.", pageW / 2, 180.5, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8);
+        doc.setTextColor(140, 109, 63);
+        doc.text("Keluarga Bpk. Syafi' Sugianto & Ibu Erna Susana", pageW / 2, 189, { align: "center" });
+        doc.text("Keluarga Bpk. Hariyanto & Ibu Mutmainah", pageW / 2, 193.5, { align: "center" });
+
+        const cleanFileGuest = guestName.replace(/[^a-zA-Z0-9_-]/g, "_");
+        doc.save(`Kartu-Undangan-Erza-Karina-${cleanFileGuest}.pdf`);
+        showToast("Kartu undangan PDF berhasil diunduh!");
+      } catch (err) {
+        showModal("Terjadi kendala saat membuat PDF. Silakan coba lagi.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-file-pdf" style="color: #b5453b;"></i> Download Kartu Undangan (PDF)`;
+      }
+    }
+
+    function showModal(text) {
+      document.getElementById("modalMessageText").innerHTML = text;
+      document.getElementById("customModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").style.display = "none";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyGuestFromUrl();
+      loadWishes();
+    });
+  </script>
+</body>
+
+</html>
